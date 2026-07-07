@@ -90,11 +90,12 @@ during this build session — nothing here is invented or estimated without bein
 ### One-line summary
 
 Built the enterprise-readiness layer on top of the live QApply Eval Engine: a Streamlit
-observability dashboard reading real production traces (found and fixed 3 real bugs in the process,
-including a genuine GDPR-relevant PII exposure), a load/cost model grounded in real per-call
-cost/latency data projecting to 10,000 CVs/day, a compliance-readiness memo anchored on a live
-finding rather than generic GDPR boilerplate, and a build-vs-buy memo backed by real 2026 vendor
-pricing — all four workstreams from the brief, shipped.
+observability dashboard reading real LangSmith traces (found and fixed 3 real bugs in the process),
+a load/cost model grounded in real per-call cost/latency data projecting to 10,000 CVs/day, a
+compliance-readiness memo anchored on a real architectural gap (no redaction/retention control on
+trace data — discovered safe today only because eval-dataset traces use dummy identities by design,
+not because any system control prevents real PII from being retained the same way), and a
+build-vs-buy memo backed by real 2026 vendor pricing — all four workstreams from the brief, shipped.
 
 ### Actual stack
 
@@ -119,13 +120,16 @@ pricing — all four workstreams from the brief, shipped.
   the RPM limit (500) does — sustainable ceiling ~59 calls/minute, ~76 concurrent in-flight calls
   before 429s, regardless of daily volume looking safe. Includes the frontier-vs-cheaper-model
   reasoning the brief asked for (stage2/structuring is the downgrade candidate, not stage1).
-- `docs/compliance_memo.md` — GDPR + AI Act readiness memo. Headline finding is real, not
-  hypothetical: LangSmith traces hold full unredacted CV PII (name, email, phone, employment
-  history) with no retention limit, discovered by directly inspecting the same traces the dashboard
-  reads. Also confirmed via repo search that no privacy policy/consent flow exists anywhere in the
-  codebase. Reasoned (not asserted) that QApply's candidate-facing CV generation likely falls
-  outside the AI Act's high-risk recruitment category (Annex III targets employer-side screening
-  tools), flagged for counsel confirmation.
+- `docs/compliance_memo.md` — GDPR + AI Act readiness memo. Headline finding: LangSmith trace data
+  has no redaction or retention control anywhere in the pipeline. Today's traces (the same ones the
+  dashboard reads) happen to hold only dummy identity fields, because `qapply-eval`'s test dataset
+  replaces name/email/phone with placeholders by design (confirmed directly in trace content, e.g.
+  `.eval@example.com` addresses) — but nothing in the code would stop the same unredacted, indefinite
+  retention if pointed at real production traffic. "Safe by accident of test-data choice, not safe
+  by design" is the actual finding. Also confirmed via repo search that no privacy policy/consent
+  flow exists anywhere in the codebase. Reasoned (not asserted) that QApply's candidate-facing CV
+  generation likely falls outside the AI Act's high-risk recruitment category (Annex III targets
+  employer-side screening tools), flagged for counsel confirmation.
 - `docs/build_vs_buy_memo.md` — recommends build, backed by real 2026 pricing pulled via web search:
   consumer ATS tools (Jobscan $49.95/mo, Teal $29/mo, Rezi $29/mo) aren't embeddable; B2B parsing
   APIs (Affinda/RChilli/Sovren, $0.05-$0.50/parse) are embeddable but cost 10-100x more per call
@@ -157,9 +161,9 @@ pricing — all four workstreams from the brief, shipped.
 
 ### Repo
 
-Local only as of this handoff — `qapply-at-scale` is not yet a git repository or pushed to GitHub
-(confirmed at session start: "Is a git repository: false"). Initializing git and pushing is an open
-follow-up, not done here since it wasn't asked for.
+**https://github.com/anothernkem/qapply-at-scale** (public). `.env` (LangSmith API key) is
+gitignored and was never committed; nothing in the pushed code, docs, or dashboard contains real
+user PII or credentials.
 
 ### Known open follow-ups (not resolved, explicitly carried forward)
 
