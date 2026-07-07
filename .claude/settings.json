@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find \"c:/Users/anefe/Documents/Career Projects\" -maxdepth 2 -iname \"*qapply*\" 2>&1)",
+      "Read(//c/Users/anefe/Documents/Career Projects/**)",
+      "Bash(ls -la \"c:/Users/anefe/Documents/Career Projects/Building Personal OS/qapply-eval\" 2>&1 | head -50)",
+      "Read(//c/Users/anefe/Documents/Career Projects/Building Personal OS/qapply-eval/**)",
+      "Bash(cd \"c:/Users/anefe/Documents/Career Projects/Building Personal OS/qapply-eval\" && find agent evals docs experiments prompts -maxdepth 2 -type f 2>&1)",
+      "Read(//c/Users/anefe/Documents/Career Projects/Building Personal OS/qapply-eval/docs/**)",
+      "Read(//c/Users/anefe/Documents/Career Projects/Building Personal OS/qapply-eval/agent/**)",
+      "Bash(py -m venv .venv)",
+      "Bash(\"./.venv/Scripts/python.exe\" -m pip install -q -r requirements.txt)",
+      "Bash(./.venv/Scripts/python.exe -c ' *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:8501)",
+      "Bash(\"./.venv/Scripts/python.exe\" -c \"import langsmith; print\\(langsmith.__version__\\)\")",
+      "Read(//c/Users/anefe/Documents/Career Projects/Building Personal OS/qapply-eval/experiments/**)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:8502)",
+      "Bash(grep -ril \"consent\\\\|privacy\\\\|gdpr\\\\|retention\" \"c:/Users/anefe/Documents/Career Projects/Building Personal OS/qapply-eval\" 2>&1)",
+      "WebSearch",
+      "Bash(gh auth *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
